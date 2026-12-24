@@ -2,6 +2,10 @@
 
 🛠️ A minimal Docker image to synchronize emails between two IMAP mailboxes using `imapsync`.
 
+> 🎬 Video walkthrough: [Migrate emails between two IMAP mailboxes with imapsync in Docker](https://www.youtube.com/watch?v=_LpauWjEn4I)
+
+> 📖 Full write-up (how it works, design choices, limitations): [alfiosalanitri.it/projects/imapsync-docker](https://www.alfiosalanitri.it/projects/imapsync-docker)
+
 Published on GitHub Container Registry:  
 👉 `ghcr.io/alfiosalanitri/imapsync-docker`
 
