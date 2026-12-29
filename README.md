@@ -50,6 +50,25 @@ SSL_2=yes
 | `USER_2`     | ✅        | Target mailbox login                  |
 | `PASSWORD_2` | ✅        | Target mailbox password               |
 | `SSL_2`      | ❌        | Set to `yes` to enable SSL for target |
+| `EXTRA_OPTIONS` | ❌     | Additional imapsync options           |
+
+### ⚙️ Extra imapsync options
+
+Any [imapsync option](https://imapsync.lamiral.info/README) can be added in `.env`:
+
+```ini
+EXTRA_OPTIONS=--subfolder2 Old --exclude "Junk Items"
+```
+
+Do not wrap the whole value in quotes: `docker run --env-file` keeps them, and imapsync would receive a single argument. Quote only the single values that contain spaces.
+
+Options can also be passed after the image name. They come after `EXTRA_OPTIONS`:
+
+```bash
+docker run --rm --env-file .env ghcr.io/alfiosalanitri/imapsync-docker:latest --dry
+```
+
+The container exits with the imapsync exit code.
 
 
 3. **Run**:
@@ -72,6 +91,14 @@ When running on Arch Linux with rootless Docker, hostname resolution (e.g. mail.
 docker build -t imapsync-docker .
 docker run --rm --env-file .env imapsync-docker
 ```
+
+Run the tests against the local image:
+
+```bash
+./tests/run.sh imapsync-docker
+```
+
+The publish workflow runs the same tests and pushes the image only if they pass.
 
 ---
 
@@ -103,6 +130,7 @@ This will:
 - `Dockerfile`: Builds the imapsync container.
 - `entrypoint.sh`: Sync logic.
 - `.env.example`: Example env file.
+- `tests/`: Tests run against the built image.
 - `release.sh`: Automates release & tagging.
 - `.github/workflows/publish.yml`: Publishes images to GHCR.
 

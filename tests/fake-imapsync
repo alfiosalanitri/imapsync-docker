@@ -1,0 +1,4 @@
+#!/bin/sh
+# Test double: prints each argument in brackets, exits with $FAKE_EXIT.
+printf '[%s]\n' "$@"
+exit "${FAKE_EXIT:-0}"
